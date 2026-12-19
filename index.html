@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy 22nd Birthday, Vinita ♥</title>
+    <meta
+      name="description"
+      content="An interactive 22nd birthday wishing website made with love for Vinita — pop balloons with arrows, blow out candles, read 22 reasons, and release wish lanterns."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Ambient Floating Petals Canvas -->
+    <canvas id="petals-canvas" aria-hidden="true"></canvas>
+    <!-- Global Confetti Celebration Canvas -->
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Glass Navigation Pill -->
+    <header class="top-nav" id="topNav">
+      <a
+        href="#hero"
+        class="nav-brand"
+        aria-label="Vinita's 22nd Birthday Home"
+      >
+        <span class="brand-heart" aria-hidden="true">♥</span>
+        <span class="brand-text">Vinita · 22</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Birthday sections">
+        <a href="#balloons">Balloons</a>
+        <a href="#cake">Cake</a>
+        <!-- <a href="#reasons">23 Reasons</a> -->
+        <a href="#letter">Letter</a>
+        <a href="#lanterns">Wishes</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          class="icon-btn"
+          id="musicBtn"
+          aria-label="Play Happy Birthday music box"
+          title="Play Birthday Melody"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <span class="btn-dot" aria-hidden="true"></span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="soundBtn"
+          aria-label="Toggle sound effects"
+          aria-pressed="true"
+          title="Sound effects on"
+        >
+          <svg
+            class="icon-sound-on"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg
+            class="icon-sound-off"
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="celebrate-mini-btn"
+          id="headerConfettiBtn"
+          title="Shower confetti!"
+        >
+          <span aria-hidden="true">✨</span> Celebrate
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero">
+        <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div class="age-pill reveal">
+            <span class="sparkle-dot" aria-hidden="true"></span>
+            <span>Celebrating Chapter 22</span>
+            <span class="sparkle-dot" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="script-kicker">Happy 22nd Birthday,</span>
+            <span class="name-display">Vinita</span>
+          </h1>
+
+          <p class="hero-tagline reveal" id="heroTagline">
+            Twenty-two years of making the world brighter, softer, and
+            infinitely more fun.
+          </p>
+
+          <div class="hero-actions reveal">
+            <a href="#balloons" class="btn btn-primary">
+              <span aria-hidden="true">🏹</span> Pop 22 Balloons
+            </a>
+            <a href="#cake" class="btn btn-secondary">
+              <span aria-hidden="true">🎂</span> Make a Wish
+            </a>
+            <a href="#letter" class="btn btn-ghost">
+              <span aria-hidden="true">💌</span> Open Letter
+            </a>
+          </div>
+
+          <div class="hero-stats reveal" aria-label="Birthday progress">
+            <div class="stat-chip">
+              <strong id="heroPoppedStat">0 / 22</strong>
+              <span>Balloons Popped</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-chip">
+              <strong id="heroCakeStat">Waiting</strong>
+              <span>Birthday Wish</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-chip">
+              <strong id="heroLetterStat">Sealed</strong>
+              <span>Love Letter</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative floating 23 emblem -->
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="emblem-ring ring-outer"></div>
+          <div class="emblem-ring ring-inner"></div>
+          <div class="emblem-balloon eb-1"></div>
+          <div class="emblem-balloon eb-2"></div>
+          <div class="emblem-balloon eb-3"></div>
+          <div class="emblem-center">
+            <span class="emblem-num">22</span>
+            <span class="emblem-sub">golden years</span>
+          </div>
+          <div class="emblem-tag tag-1">♥ pure joy</div>
+          <div class="emblem-tag tag-2">✦ endless love</div>
+        </div>
+
+        <a
+          href="#balloons"
+          class="scroll-cue"
+          aria-label="Scroll to balloon game"
+        >
+          <span>Scroll to play</span>
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            aria-hidden="true"
+          >
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </a>
+      </section>
+
+      <!-- SECTION 1: POP THE 23 BALLOONS WITH ARROWS -->
+      <section class="section balloons-section" id="balloons">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Mini-Game · 22 Hidden Notes</span>
+            <h2 class="section-title">Burst the Balloons with Arrows</h2>
+            <p class="section-subtitle">
+              Aim the golden bow and pop all <strong>22 balloons</strong> to
+              unlock a sweet birthday note for every year of Vinita's life.
+            </p>
+          </div>
+
+          <div class="game-shell reveal">
+            <div class="game-hud">
+              <div class="hud-group">
+                <div class="hud-badge">
+                  <span class="hud-label">Popped</span>
+                  <strong class="hud-value" id="hudPopped">0 / 22</strong>
+                </div>
+                <div class="hud-badge">
+                  <span class="hud-label">Arrows Fired</span>
+                  <strong class="hud-value" id="hudArrows">0</strong>
+                </div>
+                <div class="hud-badge hud-combo" id="hudComboBadge">
+                  <span class="hud-label">Best Combo</span>
+                  <strong class="hud-value" id="hudCombo">×1</strong>
+                </div>
+              </div>
+
+              <div
+                class="hud-progress-wrap"
+                aria-label="Balloons popped progress"
+              >
+                <div class="hud-progress-bar" id="hudProgressBar"></div>
+              </div>
+
+              <div class="hud-actions">
+                <button
+                  type="button"
+                  class="btn-chip"
+                  id="powerToggleBtn"
+                  title="Switch arrow speed"
+                >
+                  Speed: <span id="speedLabel">Normal</span>
+                </button>
+                <button type="button" class="btn-chip" id="resetGameBtn">
+                  ↻ Reset
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="canvasStage">
+              <canvas
+                id="balloon-canvas"
+                tabindex="0"
+                aria-label="Arrow and balloon bursting game canvas. Move mouse or touch to aim, click or press Space to shoot an arrow."
+              ></canvas>
+
+              <!-- Subtle first-time hint overlay -->
+              <div class="game-hint" id="gameHint">
+                <span
+                  >Move mouse / touch to aim &amp;
+                  <strong>click to shoot</strong> (or press ↑ ↓ &amp;
+                  Space)</span
+                >
+              </div>
+
+              <!-- Victory Banner -->
+              <div class="game-victory" id="gameVictory" hidden>
+                <div class="victory-card">
+                  <div class="victory-emoji" aria-hidden="true">🎉♥🏹</div>
+                  <h3>All 22 Wishes Unlocked!</h3>
+                  <p>
+                    You popped every single balloon, Vinita! Every note below is
+                    yours to keep forever.
+                  </p>
+                  <div class="victory-stats" id="victoryStats"></div>
+                  <div class="victory-actions">
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      id="playAgainBtn"
+                    >
+                      Play Again
+                    </button>
+                    <a href="#cake" class="btn btn-secondary"
+                      >Go to Birthday Cake →</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Latest popped note toast -->
+            <div class="latest-note-bar" id="latestNoteBar" aria-live="polite">
+              <span class="note-pill"
+                >Note #<span id="latestNoteNum">0</span></span
+              >
+              <p class="latest-note-text" id="latestNoteText">
+                Pop your first balloon to reveal a hidden message for Vinita…
+              </p>
+            </div>
+
+            <!-- Unlocked notes tray -->
+            <details class="notes-drawer" id="notesDrawer">
+              <summary>
+                <span
+                  >View Unlocked Birthday Notes (<strong id="drawerCount"
+                    >0</strong
+                  >
+                  / 22)</span
+                >
+                <span class="drawer-chevron" aria-hidden="true">▾</span>
+              </summary>
+              <div class="notes-grid" id="notesGrid">
+                <p class="notes-empty" id="notesEmpty">
+                  Shoot a balloon with an arrow and its secret note will appear
+                  right here!
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: INTERACTIVE BIRTHDAY CAKE -->
+      <section class="section cake-section" id="cake">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Make a Wish</span>
+            <h2 class="section-title">Blow Out Your 22nd Birthday Candles</h2>
+            <p class="section-subtitle">
+              Close your eyes, make a wish, and tap each flickering flame — or
+              use your microphone to blow them out for real.
+            </p>
+          </div>
+
+          <div class="cake-stage reveal" id="cakeStage">
+            <div class="cake-glow" aria-hidden="true"></div>
+
+            <!-- CSS/SVG Cake -->
+            <div class="cake-wrapper" id="cakeWrapper">
+              <div
+                class="candles-row"
+                role="group"
+                aria-label="Birthday candles"
+              >
+                <button
+                  type="button"
+                  class="candle taper"
+                  data-candle="0"
+                  aria-label="Candle 1, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="candle-body c-rose"></span>
+                </button>
+
+                <button
+                  type="button"
+                  class="candle taper"
+                  data-candle="1"
+                  aria-label="Candle 2, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="candle-body c-gold"></span>
+                </button>
+
+                <button
+                  type="button"
+                  class="candle numeral"
+                  data-candle="2"
+                  aria-label="Numeral candle 2, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="numeral-wax">2</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="candle numeral"
+                  data-candle="3"
+                  aria-label="Numeral candle 3, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="numeral-wax">2</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="candle taper"
+                  data-candle="4"
+                  aria-label="Candle 5, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="candle-body c-gold"></span>
+                </button>
+
+                <button
+                  type="button"
+                  class="candle taper"
+                  data-candle="5"
+                  aria-label="Candle 6, lit. Click to blow out."
+                >
+                  <span class="flame"><span class="flame-inner"></span></span>
+                  <span class="wick"></span>
+                  <span class="smoke-container" aria-hidden="true"></span>
+                  <span class="candle-body c-rose"></span>
+                </button>
+              </div>
+
+              <!-- Cake tiers -->
+              <div class="cake-tier tier-top">
+                <div class="frosting-drips" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span
+                  ><span></span><span></span><span></span>
+                </div>
+                <div class="berries" aria-hidden="true">
+                  <span class="pearl"></span><span class="berry"></span
+                  ><span class="pearl"></span><span class="berry"></span
+                  ><span class="pearl"></span>
+                </div>
+              </div>
+              <div class="cake-tier tier-bottom">
+                <div class="frosting-drips drips-wide" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span
+                  ><span></span><span></span><span></span><span></span
+                  ><span></span>
+                </div>
+                <div class="cake-ribbon">
+                  <span>Vinita ♥ 22</span>
+                </div>
+              </div>
+              <div class="cake-plate" aria-hidden="true"></div>
+            </div>
+
+            <!-- Wish Revealed Message -->
+            <div class="wish-reveal" id="wishReveal" hidden>
+              <span class="wish-star" aria-hidden="true">✦</span>
+              <h3>May Every Wish Come True, Vinita!</h3>
+              <p>
+                You blew out all the candles — I hope 22 brings you more
+                laughter, peace, and magic than you ever imagined.
+              </p>
+            </div>
+
+            <div class="cake-controls">
+              <button type="button" class="btn btn-primary" id="blowAllBtn">
+                <span aria-hidden="true">🌬️</span> Blow Out Candles
+              </button>
+              <button type="button" class="btn btn-secondary" id="micBlowBtn">
+                <span aria-hidden="true">🎤</span> Blow with Mic
+              </button>
+              <button
+                type="button"
+                class="btn btn-ghost"
+                id="relightBtn"
+                hidden
+              >
+                <span aria-hidden="true">🔥</span> Relight Candles
+              </button>
+            </div>
+            <p class="mic-status" id="micStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: SEALED LOVE LETTER -->
+      <section class="section letter-section" id="letter">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Just For You</span>
+            <h2 class="section-title">A Birthday Note, Sealed With Love</h2>
+            <p class="section-subtitle">
+              Tap the rose-gold wax seal to break it open and read your birthday
+              letter.
+            </p>
+          </div>
+
+          <div class="envelope-stage reveal">
+            <div class="envelope-wrap" id="envelopeWrap">
+              <div class="envelope-back" aria-hidden="true"></div>
+
+              <article
+                class="letter-paper"
+                id="letterPaper"
+                aria-label="Birthday letter to Vinita"
+              >
+                <div class="letter-meta">
+                  <span class="letter-stamp" aria-hidden="true">♥ 22</span>
+                  <span class="letter-date" id="letterDate"
+                    >On your 22nd Birthday</span
+                  >
+                </div>
+                <h3 class="letter-salutation" id="letterSalutation">
+                  My dearest Vinita,
+                </h3>
+                <div class="letter-body" id="letterBody"></div>
+                <div class="letter-signoff">
+                  <p id="letterClosing">Happy Birthday, my favorite girl.</p>
+                  <p class="letter-signature" id="letterSignature">
+                    All my love, always ♥
+                  </p>
+                </div>
+              </article>
+
+              <div class="envelope-front" aria-hidden="true"></div>
+              <div class="envelope-flap" aria-hidden="true"></div>
+
+              <button
+                type="button"
+                class="wax-seal"
+                id="waxSealBtn"
+                aria-label="Break wax seal and open birthday letter"
+                aria-expanded="false"
+              >
+                <span>V</span>
+              </button>
+            </div>
+
+            <div class="envelope-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                id="toggleLetterBtn"
+              >
+                <span aria-hidden="true">💌</span> Open Envelope
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: TWILIGHT WISH LANTERN SKY -->
+      <section class="section lanterns-section" id="lanterns">
+        <canvas id="lantern-canvas" aria-hidden="true"></canvas>
+        <div class="container lanterns-content reveal">
+          <span class="section-eyebrow eyebrow-light">Under the Stars</span>
+          <h2 class="section-title title-light">
+            Send a Birthday Wish Into the Sky
+          </h2>
+          <p class="section-subtitle subtitle-light">
+            Write a wish for your 22nd year and watch a warm paper lantern carry
+            it upward into the night sky.
+          </p>
+
+          <form class="lantern-form" id="lanternForm">
+            <label for="wishInput" class="sr-only"
+              >Your 22nd birthday wish</label
+            >
+            <input
+              type="text"
+              id="wishInput"
+              maxlength="80"
+              placeholder="Write a secret wish for year 22…"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-gold">
+              <span aria-hidden="true">🏮</span> Release Lantern
+            </button>
+          </form>
+
+          <div
+            class="released-chips"
+            id="releasedChips"
+            aria-live="polite"
+          ></div>
+
+          <footer class="site-footer">
+            <p class="footer-heart">
+              Made with endless love for
+              <strong>Vinita's 22nd Birthday</strong> ♥
+            </p>
+            <p class="footer-sub">
+              December 2026 · Here is to every birthday still to come.
+            </p>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="audio.js"></script>
+    <script src="effects.js"></script>
+    <script src="balloons.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
